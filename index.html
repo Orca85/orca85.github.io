@@ -46,26 +46,7 @@
       position: relative;
     }
 
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: radial-gradient(circle, rgba(255,255,255,0.022) 1px, transparent 1px);
-      background-size: 26px 26px;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    body::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(ellipse at 50% 0%, transparent 30%, rgba(0,0,0,0.55) 100%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .wrap {
+.wrap {
       position: relative;
       z-index: 1;
       max-width: 860px;
@@ -367,6 +348,19 @@
 
     footer a:hover { color: var(--copper); }
 
+    /* ── Orca background ── */
+
+    .bg-orca {
+      position: fixed;
+      inset: 0;
+      background: url('img/Orca.png') no-repeat center center;
+      background-size: 800px auto;
+      opacity: 0.18;
+      mix-blend-mode: screen;
+      pointer-events: none;
+      z-index: 0;
+    }
+
     /* ── Animation ── */
 
     @keyframes fadeUp {
@@ -376,6 +370,8 @@
   </style>
 </head>
 <body>
+
+  <div class="bg-orca"></div>
 
   <div class="wrap">
     <header>
