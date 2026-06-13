@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orca85</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg:              #0c0d0e;
+      --surface:         #111314;
+      --border:          #21252a;
+      --border-hover:    #323840;
+      --copper:          #c07a3a;
+      --copper-dim:      rgba(192, 122, 58, 0.12);
+      --teal:            #3a9e87;
+      --teal-dim:        rgba(58, 158, 135, 0.11);
+      --teal-border:     rgba(58, 158, 135, 0.22);
+      --purple:          #8b72c4;
+      --purple-dim:      rgba(139, 114, 196, 0.11);
+      --purple-border:   rgba(139, 114, 196, 0.22);
+      --text-primary:    #d4a843;
+      --text-secondary:  #5e646d;
+      --text-muted:      #363c43;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Barlow', system-ui, sans-serif;
+      min-height: 100vh;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.022) 1px, transparent 1px);
+      background-size: 26px 26px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, transparent 30%, rgba(0,0,0,0.55) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 28px;
+      width: 100%;
+      flex: 1;
+    }
+
+    /* ── Header ── */
+
+    header {
+      padding: 88px 0 64px;
+      animation: fadeUp 0.65s ease both;
+    }
+
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 18px;
+      height: 1px;
+      background: var(--copper);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: clamp(44px, 9vw, 72px);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1;
+      color: var(--text-primary);
+      margin-bottom: 22px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 3px;
+      height: 0.82em;
+      background: var(--copper);
+      margin-left: 5px;
+      vertical-align: middle;
+      animation: blink 1.15s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    .bio {
+      font-size: 15.5px;
+      font-weight: 300;
+      color: #e8c97a;
+      line-height: 1.65;
+      max-width: 400px;
+      letter-spacing: 0.01em;
+    }
+
+    /* ── Section label ── */
+
+    .section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      animation: fadeUp 0.6s 0.12s ease both;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── Grid ── */
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 72px;
+    }
+
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+      header { padding: 60px 0 44px; }
+    }
+
+    /* ── Card ── */
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 26px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+      opacity: 0.35;
+      transition: opacity 0.28s ease;
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% -10%, var(--accent-glow), transparent 68%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-hover);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.55);
+    }
+
+    .card:hover::before { opacity: 1; }
+    .card:hover::after  { opacity: 1; }
+
+    .card.webapp {
+      --accent:      var(--teal);
+      --accent-glow: var(--teal-dim);
+    }
+
+    .card.powershell {
+      --accent:      var(--purple);
+      --accent-glow: var(--purple-dim);
+    }
+
+    .card:nth-child(1) { animation: fadeUp 0.55s 0.22s ease both; }
+    .card:nth-child(2) { animation: fadeUp 0.55s 0.32s ease both; }
+    .card:nth-child(3) { animation: fadeUp 0.55s 0.42s ease both; }
+
+    /* ── Badge ── */
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 3px;
+      margin-bottom: 15px;
+      width: fit-content;
+      position: relative;
+      z-index: 1;
+    }
+
+    .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    .badge.webapp {
+      color: var(--teal);
+      background: var(--teal-dim);
+      border: 1px solid var(--teal-border);
+    }
+
+    .badge.powershell {
+      color: var(--purple);
+      background: var(--purple-dim);
+      border: 1px solid var(--purple-border);
+    }
+
+    /* ── Card content ── */
+
+    .card-title {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      font-weight: 300;
+      color: #e8c97a;
+      line-height: 1.68;
+      flex: 1;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Button ── */
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      font-family: 'Barlow', sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 8px 15px;
+      border-radius: 4px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      width: fit-content;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn.webapp {
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+      background: transparent;
+    }
+
+    .btn.webapp:hover {
+      background: var(--teal-dim);
+      border-color: var(--teal);
+    }
+
+    .btn.powershell {
+      color: var(--purple);
+      border: 1px solid var(--purple-border);
+      background: transparent;
+    }
+
+    .btn.powershell:hover {
+      background: var(--purple-dim);
+      border-color: var(--purple);
+    }
+
+    .btn svg {
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .btn:hover svg { transform: translateX(3px); }
+
+    /* ── Footer ── */
+
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 22px 28px;
+      display: flex;
+      justify-content: center;
+      animation: fadeUp 0.55s 0.5s ease both;
+    }
+
+    footer a {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s ease;
+    }
+
+    footer a:hover { color: var(--copper); }
+
+    /* ── Animation ── */
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">projects &amp; tools</div>
+      <h1>Orca85<span class="cursor"></span></h1>
+      <p class="bio">Web apps &amp; tools for developers, tech enthusiasts and electricians.</p>
+    </header>
+
+    <div class="section-label">projects</div>
+
+    <div class="grid">
+
+      <div class="card webapp">
+        <span class="badge webapp"><span class="dot"></span>Web App</span>
+        <h2 class="card-title">Ellara</h2>
+        <p class="card-desc">Interactive study guide for electrical engineering with two courses, calculators, quizzes and flashcards.This is a simple web app built with HTML, CSS, and JavaScript.<br> PS. This site is in swedish.</p>
+        <a href="https://orca85.github.io/ellara/" class="btn webapp" target="_blank" rel="noopener">
+          Open
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+            <path d="M2.5 6.5h8M6.5 2.5l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="card webapp">
+        <span class="badge webapp"><span class="dot"></span>Web App</span>
+        <h2 class="card-title">Materiallista</h2>
+        <p class="card-desc">Smart material lists for electricians — PDF export, supplier selection and CSV import.<br> PS. This site is in swedish.</p>
+        <a href="https://orca85.github.io/matriallista/" class="btn webapp" target="_blank" rel="noopener">
+          Open
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+            <path d="M2.5 6.5h8M6.5 2.5l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="card powershell">
+        <span class="badge powershell"><span class="dot"></span>PowerShell</span>
+        <h2 class="card-title">Terminal Control Spotify</h2>
+        <p class="card-desc">PowerShell CLI for Spotify with 89 functions, interactive navigation and device control.</p>
+        <a href="https://github.com/Orca85/Terminal-Control-Spotify" class="btn powershell" target="_blank" rel="noopener">
+          GitHub
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+            <path d="M2.5 6.5h8M6.5 2.5l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <a href="https://github.com/Orca85" target="_blank" rel="noopener">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+      </svg>
+      github.com/Orca85
+    </a>
+  </footer>
+
+</body>
+</html>
